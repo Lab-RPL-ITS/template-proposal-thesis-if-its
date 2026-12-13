@@ -53,7 +53,14 @@ Penerbangan dengan anomali & 20 \\
 \section{Arsitektur Model}
 \label{sec:arsitektur}
 
-Model terdiri atas \textit{encoder} LSTM dua lapis yang memetakan jendela telemetri ke vektor laten, dan \textit{decoder} LSTM yang merekonstruksi jendela tersebut. Galat rekonstruksi dihitung dengan Persamaan~\eqref{eq:galat}, lalu dibandingkan dengan ambang fase yang sedang berlangsung.
+Arsitektur model ditunjukkan pada Gambar~\ref{fig:arsitektur}. Model terdiri atas \textit{encoder} LSTM dua lapis yang memetakan jendela telemetri ke vektor laten, dan \textit{decoder} LSTM yang merekonstruksi jendela tersebut. Galat rekonstruksi dihitung dengan Persamaan~\eqref{eq:galat}, lalu dibandingkan dengan ambang fase yang sedang berlangsung.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{gambar/arsitektur-model.png}
+\caption{Arsitektur \textit{LSTM autoencoder}}
+\label{fig:arsitektur}
+\end{figure}
 
 \section{Rancangan Evaluasi}
 \label{sec:evaluasi}
