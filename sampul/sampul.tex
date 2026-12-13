@@ -1,0 +1,32 @@
+% Sampul dan halaman judul, tanpa nomor halaman
+% Warna sampul proposal S2 Informatika, ganti kode warna di sini bila perlu
+\definecolor{warnasampul}{HTML}{F9E04B}
+\AddToShipoutPictureBG*{\AtPageLowerLeft{\color{warnasampul}\rule{\paperwidth}{\paperheight}}}
+\AddToShipoutPictureBG*{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{sampul/latar-sampul.png}}}
+\thispagestyle{empty}
+\newgeometry{top=6.5cm,left=3cm,right=3cm,bottom=2cm}
+\begin{flushleft}
+\sffamily\bfseries
+\begin{spacing}{1.3}
+{\large PROPOSAL TESIS -- EF235301}\par
+\vspace{1cm}
+{\Large \judul}\par
+\vspace{1.5cm}
+{\large \MakeUppercase{\nama}}\par
+{\large \nrp}\par
+\vspace{1cm}
+DOSEN PEMBIMBING\par
+\pembimbingsatu\par
+\pembimbingdua\par
+\vfill
+PROGRAM MAGISTER\par
+BIDANG KEAHLIAN \MakeUppercase{\bidangkeahlian}\par
+PROGRAM STUDI S2 TEKNIK INFORMATIKA\par
+DEPARTEMEN TEKNIK INFORMATIKA\par
+FAKULTAS TEKNOLOGI ELEKTRO DAN INFORMATIKA CERDAS\par
+INSTITUT TEKNOLOGI SEPULUH NOPEMBER\par
+SURABAYA\par
+\tahun\par
+\end{spacing}
+\end{flushleft}
+\restoregeometry
