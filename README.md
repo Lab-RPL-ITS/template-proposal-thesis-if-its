@@ -1,17 +1,17 @@
 # Template LaTeX Proposal Tesis Departemen Teknik Informatika ITS
 
-[![build status](https://img.shields.io/github/actions/workflow/status/danielcristho/template-proposal-thesis-if-its/ci.yml?branch=main&label=build)](https://github.com/danielcristho/template-proposal-thesis-if-its/actions/workflows/ci.yml)
-[![pdf](https://img.shields.io/badge/pdf-lihat%20contoh-blue)](https://danielcristho.github.io/template-proposal-thesis-if-its/proposal-tesis.pdf)
-[![last commit](https://img.shields.io/github/last-commit/danielcristho/template-proposal-thesis-if-its)](https://github.com/danielcristho/template-proposal-thesis-if-its/commits/main)
-[![repo size](https://img.shields.io/github/repo-size/danielcristho/template-proposal-thesis-if-its)](https://github.com/danielcristho/template-proposal-thesis-if-its)
-[![license](https://img.shields.io/github/license/danielcristho/template-proposal-thesis-if-its)](./LICENSE)
+[![build status](https://img.shields.io/github/actions/workflow/status/Lab-RPL-ITS/template-proposal-thesis-if-its/ci.yml?branch=main&label=build)](https://github.com/Lab-RPL-ITS/template-proposal-thesis-if-its/actions/workflows/ci.yml)
+[![pdf](https://img.shields.io/badge/pdf-lihat%20contoh-blue)](https://lab-rpl-its.github.io/template-proposal-thesis-if-its/proposal-tesis.pdf)
+[![last commit](https://img.shields.io/github/last-commit/Lab-RPL-ITS/template-proposal-thesis-if-its)](https://github.com/Lab-RPL-ITS/template-proposal-thesis-if-its/commits/main)
+[![repo size](https://img.shields.io/github/repo-size/Lab-RPL-ITS/template-proposal-thesis-if-its)](https://github.com/Lab-RPL-ITS/template-proposal-thesis-if-its)
+[![license](https://img.shields.io/github/license/Lab-RPL-ITS/template-proposal-thesis-if-its)](./LICENSE)
 [![made with latex](https://img.shields.io/badge/made%20with-LaTeX-008080?logo=latex)](https://www.latex-project.org/)
 
 Repositori ini berisi template [LaTeX](https://www.latex-project.org/) untuk proposal tesis Program Magister (S2) Teknik Informatika [Institut Teknologi Sepuluh Nopember](https://www.its.ac.id/) (ITS). Format mengikuti Pedoman Penyusunan Tesis ITS dan Template Proposal Tesis Departemen Teknik Informatika.
 
 Struktur proyek mengacu pada [Lab-RPL-ITS/template-proposal-ta-if-its](https://github.com/Lab-RPL-ITS/template-proposal-ta-if-its) untuk proposal tugas akhir S1.
 
-> Contoh file PDF dari template ini bisa dilihat di [sini](https://danielcristho.github.io/template-proposal-thesis-if-its/proposal-tesis.pdf). Judul, nama mahasiswa, dan dosen pembimbing pada contoh tersebut fiktif.
+> Contoh file PDF dari template ini bisa dilihat di [sini](https://lab-rpl-its.github.io/template-proposal-thesis-if-its/proposal-tesis.pdf). Judul, nama mahasiswa, dan dosen pembimbing pada contoh tersebut fiktif.
 
 ## Fitur
 
