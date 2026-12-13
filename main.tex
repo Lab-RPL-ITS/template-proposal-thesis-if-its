@@ -1,0 +1,153 @@
+% Proposal Tesis S2 Teknik Informatika ITS
+% Format mengikuti Pedoman Penyusunan Tesis ITS (2021) dan Template Proposal Tesis Departemen Teknik Informatika.
+% Struktur proyek mengacu pada Lab-RPL-ITS/template-proposal-ta-if-its (MIT).
+\documentclass[12pt,a4paper,twoside,openright]{book}
+
+\input{identitas}
+
+% Halaman, huruf, dan spasi
+\usepackage[a4paper,top=3.5cm,bottom=3cm,inner=4cm,outer=3cm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage[indonesian]{babel}
+\usepackage{setspace}
+\onehalfspacing
+\setlength{\parindent}{1.5cm}
+\setlength{\parskip}{0pt}
+\usepackage{indentfirst}
+\makeatletter\g@addto@macro\@floatboxreset{\setlength{\parindent}{0pt}}\makeatother
+\usepackage{microtype}
+
+% Gambar, tabel, dan rumus
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage[table]{xcolor}
+\usepackage{amsmath}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage[linesnumbered,ruled,vlined]{algorithm2e}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=1.5cm}
+
+% Caption rata kiri, tabel di atas, gambar di bawah, spasi 1
+\usepackage[font={singlespacing},labelsep=space,justification=raggedright,singlelinecheck=false]{caption}
+\captionsetup[table]{position=top}
+\captionsetup[figure]{position=bottom}
+\addto\captionsindonesian{%
+  \renewcommand{\figurename}{Gambar}%
+  \renewcommand{\tablename}{Tabel}%
+  \renewcommand{\contentsname}{DAFTAR ISI}%
+  \renewcommand{\listfigurename}{DAFTAR GAMBAR}%
+  \renewcommand{\listtablename}{DAFTAR TABEL}%
+  \renewcommand{\bibname}{DAFTAR PUSTAKA}%
+  \renewcommand{\chaptername}{BAB}%
+}
+\SetAlgorithmName{Algoritma}{algoritma}{Daftar Algoritma}
+
+% Judul bab: BAB n dan judul kapital 14 pt di tengah, sub-bab title case
+\usepackage{titlesec}
+\titleformat{\chapter}[display]{\centering\fontsize{14}{21}\selectfont\bfseries}{BAB \thechapter}{0pt}{\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{0pt}{2\baselineskip}
+\titleformat{\section}{\normalsize\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{1em}{}
+\titlespacing*{\section}{0pt}{1.5\baselineskip}{0.5\baselineskip}
+\titlespacing*{\subsection}{0pt}{1\baselineskip}{0.5\baselineskip}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+
+% Nomor halaman di bawah tengah, halaman kosong diberi keterangan
+\usepackage{fancyhdr}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+\pagestyle{plain}
+\makeatletter
+\def\cleardoublepage{\clearpage\if@twoside\ifodd\c@page\else
+  \hbox{}\vspace*{\fill}\begin{center}[Halaman ini sengaja dikosongkan]\end{center}\vspace*{\fill}
+  \thispagestyle{plain}\newpage\fi\fi}
+\makeatother
+
+% Daftar isi
+\usepackage[titles]{tocloft}
+\renewcommand{\cfttoctitlefont}{\hfill\fontsize{14}{21}\selectfont\bfseries}
+\renewcommand{\cftaftertoctitle}{\hfill}
+\renewcommand{\cftlottitlefont}{\hfill\fontsize{14}{21}\selectfont\bfseries}
+\renewcommand{\cftafterlottitle}{\hfill}
+\renewcommand{\cftloftitlefont}{\hfill\fontsize{14}{21}\selectfont\bfseries}
+\renewcommand{\cftafterloftitle}{\hfill}
+\renewcommand{\cftchappresnum}{BAB }
+\setlength{\cftchapnumwidth}{4em}
+\renewcommand{\cftfigpresnum}{Gambar }
+\renewcommand{\cfttabpresnum}{Tabel }
+\setlength{\cftfignumwidth}{5.5em}
+\setlength{\cfttabnumwidth}{5em}
+
+\usepackage{csquotes}
+\DeclareQuoteAlias{english}{indonesian}
+% Pustaka sistem Harvard mengikuti Pedoman Tesis ITS
+% Kutipan lebih dari dua penulis ditulis et al., daftar pustaka memuat semua penulis
+\usepackage[backend=biber,style=authoryear,maxcitenames=2,mincitenames=1,maxbibnames=99,giveninits=true,sorting=nyt,uniquename=false,uniquelist=false,dashed=false,doi=false,url=false,isbn=false,eprint=false,language=english,autolang=none]{biblatex}
+\DeclareLanguageMapping{indonesian}{english}
+\DefineBibliographyStrings{indonesian}{andothers={et\addabbrvspace al\adddot},and={dan},page={hal\adddot},pages={hal\adddot},volume={Vol\adddot},number={No\adddot},techreport={Laporan teknis}}
+\renewcommand*{\nameyeardelim}{\addcomma\space}
+% Semua nama dibalik dengan inisial rapat, misalnya Neuman, S.P.
+\DeclareNameAlias{sortname}{family-given}
+\DeclareNameAlias{default}{family-given}
+\renewcommand*{\revsdnamepunct}{\addcomma}
+\renewcommand*{\bibinitdelim}{}
+\renewcommand*{\finalnamedelim}{\addspace\bibstring{and}\space}
+% Unsur dipisah koma, diakhiri titik
+\renewcommand*{\newunitpunct}{\addcomma\space}
+\renewcommand*{\labelnamepunct}{\addcomma\space}
+\renewbibmacro*{in:}{}
+\DeclareFieldFormat[article]{volume}{\bibstring{volume}\addnbspace#1}
+\DeclareFieldFormat[article]{number}{\bibstring{number}\addnbspace#1}
+\renewbibmacro*{volume+number+eid}{\setunit{\addcomma\space}\printfield{volume}\setunit{\addcomma\space}\printfield{number}}
+\DeclareFieldFormat{pages}{\bibstring{pages}\addnbspace#1}
+\DeclareFieldFormat[techreport]{number}{#1}
+% Baris kedua menjorok 1 cm, jarak antarreferensi 1 spasi
+\setlength{\bibhang}{1cm}
+\setlength{\bibitemsep}{\baselineskip}
+\addbibresource{pustaka/pustaka.bib}
+
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={\judul},pdfauthor={\nama}}
+
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+
+\begin{document}
+
+\frontmatter
+\input{sampul/sampul}
+\clearpage\thispagestyle{empty}\hbox{}\vspace*{\fill}\begin{center}[Halaman ini sengaja dikosongkan]\end{center}\vspace*{\fill}\clearpage
+\input{lainnya/lembar-pengesahan}
+\cleardoublepage
+\input{lainnya/abstrak}
+\cleardoublepage
+\input{lainnya/abstract}
+\cleardoublepage
+\phantomsection\addcontentsline{toc}{chapter}{DAFTAR ISI}
+\tableofcontents
+\cleardoublepage
+\phantomsection\addcontentsline{toc}{chapter}{DAFTAR TABEL}
+\listoftables
+\cleardoublepage
+\phantomsection\addcontentsline{toc}{chapter}{DAFTAR GAMBAR}
+\listoffigures
+
+\mainmatter
+\input{konten/1-pendahuluan}
+\input{konten/2-kajian-pustaka}
+\input{konten/3-metodologi}
+
+\cleardoublepage
+\phantomsection\addcontentsline{toc}{chapter}{DAFTAR PUSTAKA}
+\begin{singlespace}
+\printbibliography[title={DAFTAR PUSTAKA}]
+\end{singlespace}
+
+\end{document}
