@@ -1,0 +1,92 @@
+\chapter{Metodologi Penelitian}
+\label{chap:metodologi}
+
+Bab ini menjelaskan tahapan penelitian, data, arsitektur model, rancangan evaluasi, dan jadwal penelitian.
+
+\section{Tahapan Penelitian}
+\label{sec:tahapan}
+
+Tahapan penelitian ditunjukkan pada Gambar~\ref{fig:tahapan}.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[box/.style={draw, rounded corners=2pt, minimum height=0.7cm, align=center, text width=9cm, font=\small}, arr/.style={-{Stealth[length=2mm]}}, node distance=0.6cm]
+\node[box] (a) {Studi literatur};
+\node[box, below=of a] (b) {Pembangkitan data telemetri sintetis};
+\node[box, below=of b] (c) {Pelatihan \textit{LSTM autoencoder}};
+\node[box, below=of c] (d) {Penentuan ambang per fase};
+\node[box, below=of d] (e) {Evaluasi dan penyusunan tesis};
+\foreach \u/\v in {a/b,b/c,c/d,d/e} \draw[arr] (\u) -- (\v);
+\end{tikzpicture}
+\caption{Tahapan penelitian}
+\label{fig:tahapan}
+\end{figure}
+
+\section{Data Telemetri Sintetis}
+\label{sec:data}
+
+Data dibangkitkan untuk 200 penerbangan dengan 12 kanal pada frekuensi 10 Hz. Anomali disisipkan pada 10\% penerbangan. Contoh satu kanal ditunjukkan pada Gambar~\ref{fig:telemetri}, dan ringkasan data ditunjukkan pada Tabel~\ref{tab:data}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{gambar/telemetri.pdf}
+\caption{Contoh tekanan ruang bakar sintetis pada satu penerbangan, dengan anomali yang disisipkan pada fase pendaratan}
+\label{fig:telemetri}
+\end{figure}
+
+\begin{table}[H]
+\caption{Ringkasan data telemetri sintetis}
+\label{tab:data}
+\centering
+\begin{tabular}{lr}
+\toprule
+Atribut & Nilai \\
+\midrule
+Jumlah penerbangan & 200 \\
+Jumlah kanal & 12 \\
+Frekuensi sampel & 10 Hz \\
+Penerbangan dengan anomali & 20 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Arsitektur Model}
+\label{sec:arsitektur}
+
+Model terdiri atas \textit{encoder} LSTM dua lapis yang memetakan jendela telemetri ke vektor laten, dan \textit{decoder} LSTM yang merekonstruksi jendela tersebut. Galat rekonstruksi dihitung dengan Persamaan~\eqref{eq:galat}, lalu dibandingkan dengan ambang fase yang sedang berlangsung.
+
+\section{Rancangan Evaluasi}
+\label{sec:evaluasi}
+
+Metode dibandingkan dengan ambang statis per kanal dan Telemanom \parencite{hundman2018telemanom}. Metrik yang digunakan adalah \textit{precision}, \textit{recall}, F1-\textit{score}, dan waktu deteksi.
+
+\section{Jadwal Penelitian}
+\label{sec:jadwal}
+
+Jadwal kegiatan penelitian ditunjukkan pada Tabel~\ref{tab:jadwal}.
+
+\newcommand{\on}{\cellcolor{blue!45}}
+\begin{table}[H]
+\caption{Jadwal kegiatan penelitian}
+\label{tab:jadwal}
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|p{6.2cm}|c|c|c|c|c|c|}
+\hline
+\multirow{2}{*}{Kegiatan} & \multicolumn{6}{c|}{Bulan ke-} \\
+\cline{2-7}
+ & 1 & 2 & 3 & 4 & 5 & 6 \\
+\hline
+Studi literatur & \on & \on & & & & \\
+\hline
+Pembangkitan data sintetis & & \on & & & & \\
+\hline
+Pelatihan model & & \on & \on & \on & & \\
+\hline
+Evaluasi & & & & \on & \on & \\
+\hline
+Penyusunan tesis & & & & & \on & \on \\
+\hline
+\end{tabular}
+\end{table}

@@ -1,0 +1,56 @@
+\chapter{Pendahuluan}
+\label{chap:pendahuluan}
+
+Bab ini menjelaskan hal-hal yang mendasari penelitian, yaitu latar belakang, rumusan masalah, tujuan penelitian, manfaat penelitian, kontribusi penelitian, dan batasan masalah.
+
+\section{Latar Belakang}
+\label{sec:latar-belakang}
+
+Roket pendorong yang dapat digunakan ulang menurunkan biaya peluncuran karena tahap pertama roket dapat mendarat kembali dan diterbangkan lagi. Setiap penerbangan menghasilkan ribuan kanal telemetri, misalnya tekanan ruang bakar, suhu turbopompa, getaran, dan posisi katup. Sebelum roket diterbangkan ulang, tim teknik perlu memastikan bahwa tidak ada perilaku menyimpang pada penerbangan sebelumnya.
+
+Pemeriksaan telemetri umumnya masih bergantung pada ambang batas statis per kanal. Ambang statis mudah dijelaskan, tetapi tidak menangkap anomali kontekstual, yaitu nilai yang masih berada di dalam batas tetapi tidak wajar untuk fase penerbangan tertentu \parencite{chandola2009anomaly}. Jumlah kanal yang besar juga membuat penyusunan ambang per kanal sulit dipelihara.
+
+Pendekatan berbasis \textit{deep learning} telah dipakai untuk telemetri wahana antariksa. \textcite{hundman2018telemanom} memprediksi setiap kanal dengan LSTM dan menandai anomali dari galat prediksi. \textcite{malhotra2016encdec} merekonstruksi deret waktu multisensor dengan \textit{encoder-decoder} LSTM, sehingga anomali ditandai oleh galat rekonstruksi yang tinggi. Kedua pendekatan tersebut dievaluasi pada data satelit dan mesin industri, belum pada telemetri roket yang memiliki fase penerbangan yang berbeda tajam.
+
+Berdasarkan uraian tersebut, penelitian ini mengusulkan deteksi anomali telemetri roket pendorong menggunakan \textit{LSTM autoencoder} dengan ambang yang disesuaikan per fase penerbangan. Metode dievaluasi pada data telemetri sintetis yang meniru fase peluncuran, pemisahan tahap, dan pendaratan.
+
+\section{Rumusan Masalah}
+\label{sec:rumusan-masalah}
+
+Rumusan masalah dalam penelitian ini adalah sebagai berikut.
+\begin{enumerate}
+  \item Apakah \textit{LSTM autoencoder} dengan ambang per fase menghasilkan F1-\textit{score} yang lebih tinggi dibandingkan ambang statis dan prediksi LSTM per kanal?
+  \item Bagaimana pengaruh panjang jendela waktu terhadap waktu deteksi anomali?
+\end{enumerate}
+
+\section{Tujuan Penelitian}
+\label{sec:tujuan}
+
+Tujuan penelitian ini adalah sebagai berikut.
+\begin{enumerate}
+  \item Mengukur F1-\textit{score} \textit{LSTM autoencoder} dengan ambang per fase terhadap ambang statis dan prediksi LSTM per kanal.
+  \item Mengukur waktu deteksi anomali pada beberapa panjang jendela waktu.
+\end{enumerate}
+
+\section{Manfaat Penelitian}
+\label{sec:manfaat}
+
+Manfaat penelitian ini adalah membantu tim teknik menyaring penerbangan yang perlu diperiksa lebih lanjut sebelum roket diterbangkan ulang, serta menyediakan data sintetis dan kode yang dapat direproduksi untuk penelitian selanjutnya.
+
+\section{Kontribusi Penelitian}
+\label{sec:kontribusi}
+
+Kontribusi penelitian ini adalah sebagai berikut.
+\begin{enumerate}
+  \item Metode deteksi anomali berbasis \textit{LSTM autoencoder} dengan ambang per fase penerbangan.
+  \item Data telemetri sintetis berlabel untuk fase peluncuran, pemisahan tahap, dan pendaratan.
+\end{enumerate}
+
+\section{Batasan Masalah}
+\label{sec:batasan}
+
+Batasan masalah dalam penelitian ini adalah sebagai berikut.
+\begin{enumerate}
+  \item Data yang digunakan adalah telemetri sintetis dengan 12 kanal.
+  \item Penelitian berfokus pada deteksi anomali, bukan diagnosis penyebab anomali.
+\end{enumerate}

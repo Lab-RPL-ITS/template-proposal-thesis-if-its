@@ -1,0 +1,46 @@
+\chapter{Kajian Pustaka}
+\label{chap:kajian-pustaka}
+
+Bab ini membahas pustaka yang menjadi landasan penelitian, yaitu deteksi anomali deret waktu, LSTM, \textit{autoencoder}, dan posisi penelitian terhadap penelitian terkait.
+
+\section{Deteksi Anomali Deret Waktu}
+\label{sec:anomali}
+
+Anomali adalah pola data yang tidak sesuai dengan perilaku normal yang diharapkan \parencite{chandola2009anomaly}. Pada deret waktu, anomali dibedakan menjadi anomali titik, anomali kontekstual, dan anomali kolektif. Telemetri roket banyak mengandung anomali kontekstual karena nilai normal bergantung pada fase penerbangan.
+
+\section{\textit{Long Short-Term Memory}}
+\label{sec:lstm}
+
+LSTM \parencite{hochreiter1997lstm} adalah jaringan saraf berulang dengan sel memori dan gerbang yang mengatur aliran informasi. Gerbang lupa, gerbang masukan, dan gerbang keluaran membuat LSTM mampu mempelajari ketergantungan jangka panjang pada deret waktu.
+
+\section{\textit{Autoencoder} dan Galat Rekonstruksi}
+\label{sec:autoencoder}
+
+\textit{Autoencoder} memetakan masukan ke representasi berdimensi rendah, lalu merekonstruksinya kembali \parencite{hinton2006reducing}. Model dilatih hanya dengan data normal, sehingga data anomali menghasilkan galat rekonstruksi yang tinggi. Galat rekonstruksi untuk jendela $\mathbf{x}_t$ dihitung dengan Persamaan~\eqref{eq:galat}.
+\begin{equation}
+  e_t = \frac{1}{W}\sum_{k=0}^{W-1} \left\lVert \mathbf{x}_{t-k} - \hat{\mathbf{x}}_{t-k} \right\rVert_2^2
+  \label{eq:galat}
+\end{equation}
+Variabel $W$ adalah panjang jendela dan $\hat{\mathbf{x}}$ adalah hasil rekonstruksi.
+
+\section{Posisi Penelitian}
+\label{sec:posisi}
+
+Tabel~\ref{tab:posisi} merangkum perbandingan penelitian ini dengan penelitian terkait.
+
+\begin{table}[H]
+\caption{Perbandingan penelitian terkait dengan penelitian yang diusulkan}
+\label{tab:posisi}
+\centering
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4cm} *{3}{>{\centering\arraybackslash}X}}
+\toprule
+Penelitian & Multikanal & Rekonstruksi & Ambang per fase \\
+\midrule
+Telemanom \parencite{hundman2018telemanom} & -- & -- & -- \\
+EncDec-AD \parencite{malhotra2016encdec} & \checkmark & \checkmark & -- \\
+OmniAnomaly \parencite{su2019omnianomaly} & \checkmark & \checkmark & -- \\
+Penelitian ini & \checkmark & \checkmark & \checkmark \\
+\bottomrule
+\end{tabularx}
+\end{table}
